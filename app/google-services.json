@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "463352750374",
+    "project_id": "quiz-fe092",
+    "storage_bucket": "quiz-fe092.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:463352750374:android:2d9e33db8f0f1d9b05e1e7",
+        "android_client_info": {
+          "package_name": "com.saad.quizMVP1"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAKykqmYbwicyF0cv5K4UkuTU6e12HyQ1E"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:463352750374:android:ebc447afe9ea685005e1e7",
+        "android_client_info": {
+          "package_name": "com.saad.quizmvp1"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAKykqmYbwicyF0cv5K4UkuTU6e12HyQ1E"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
