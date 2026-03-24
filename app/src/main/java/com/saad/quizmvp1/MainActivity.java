@@ -3,6 +3,7 @@ package com.saad.quizmvp1;
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
@@ -20,6 +21,7 @@ import java.util.List;
 
 public class MainActivity extends AppCompatActivity {
 
+    private static final String TAG = "MainActivity";
     private TextView tvQuestion, tvScore;
     private Button btn1, btn2, btn3, btn4, btnNext;
     private List<Question> questionList;
@@ -67,8 +69,7 @@ public class MainActivity extends AppCompatActivity {
             if (currentQuestionIndex < questionList.size()) {
                 displayQuestion();
             } else {
-                Toast.makeText(this, "Quiz Finished! Score: " + score, Toast.LENGTH_LONG).show();
-                btnNext.setEnabled(false);
+                navigateToScorePage();
             }
         });
         
@@ -84,15 +85,18 @@ public class MainActivity extends AppCompatActivity {
                 .get()
                 .addOnCompleteListener(task -> {
                     if (task.isSuccessful()) {
+                        questionList.clear();
                         for (QueryDocumentSnapshot document : task.getResult()) {
                             Question q = document.toObject(Question.class);
                             questionList.add(q);
                         }
                         if (!questionList.isEmpty()) {
                             displayQuestion();
+                        } else {
+                            tvQuestion.setText("No questions found.");
                         }
                     } else {
-                        Toast.makeText(MainActivity.this, "Error getting questions", Toast.LENGTH_SHORT).show();
+                        Log.e(TAG, "Error getting documents: ", task.getException());
                     }
                 });
     }
@@ -104,10 +108,10 @@ public class MainActivity extends AppCompatActivity {
 
         Question q = questionList.get(currentQuestionIndex);
         tvQuestion.setText(q.getQuestion());
-        btn1.setText(q.getRep1());
-        btn2.setText(q.getRep2());
-        btn3.setText(q.getRep3());
-        btn4.setText(q.getRep4());
+        btn1.setText(q.getChoix1());
+        btn2.setText(q.getChoix2());
+        btn3.setText(q.getChoix3());
+        btn4.setText(q.getChoix4());
         correctAnswer = q.getReponse();
         
         tvScore.setText("Score: " + score);
@@ -141,5 +145,13 @@ public class MainActivity extends AppCompatActivity {
         btn2.setBackgroundTintList(defaultTint);
         btn3.setBackgroundTintList(defaultTint);
         btn4.setBackgroundTintList(defaultTint);
+    }
+
+    private void navigateToScorePage() {
+        Intent intent = new Intent(MainActivity.this, ScoreActivity.class);
+        intent.putExtra("score", score);
+        intent.putExtra("total", questionList.size());
+        startActivity(intent);
+        finish();
     }
 }
