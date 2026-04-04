@@ -3,7 +3,8 @@ package com.saad.quizmvp1;
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.os.Bundle;
-import android.util.Log;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
@@ -21,9 +22,8 @@ import java.util.List;
 
 public class MainActivity extends AppCompatActivity {
 
-    private static final String TAG = "MainActivity";
     private TextView tvQuestion, tvScore;
-    private Button btn1, btn2, btn3, btn4, btnNext;
+    private Button btn1, btn2, btn3, btn4;
     private List<Question> questionList;
     private int currentQuestionIndex = 0;
     private int score = 0;
@@ -52,7 +52,6 @@ public class MainActivity extends AppCompatActivity {
         btn2 = findViewById(R.id.btn2);
         btn3 = findViewById(R.id.btn3);
         btn4 = findViewById(R.id.btn4);
-        btnNext = findViewById(R.id.btnNext);
 
         db = FirebaseFirestore.getInstance();
         questionList = new ArrayList<>();
@@ -63,15 +62,6 @@ public class MainActivity extends AppCompatActivity {
         btn2.setOnClickListener(v -> checkAnswer(btn2));
         btn3.setOnClickListener(v -> checkAnswer(btn3));
         btn4.setOnClickListener(v -> checkAnswer(btn4));
-
-        btnNext.setOnClickListener(v -> {
-            currentQuestionIndex++;
-            if (currentQuestionIndex < questionList.size()) {
-                displayQuestion();
-            } else {
-                navigateToScorePage();
-            }
-        });
         
         findViewById(R.id.btnLogout).setOnClickListener(v -> {
             mAuth.signOut();
@@ -85,18 +75,15 @@ public class MainActivity extends AppCompatActivity {
                 .get()
                 .addOnCompleteListener(task -> {
                     if (task.isSuccessful()) {
-                        questionList.clear();
                         for (QueryDocumentSnapshot document : task.getResult()) {
                             Question q = document.toObject(Question.class);
                             questionList.add(q);
                         }
                         if (!questionList.isEmpty()) {
                             displayQuestion();
-                        } else {
-                            tvQuestion.setText("No questions found.");
                         }
                     } else {
-                        Log.e(TAG, "Error getting documents: ", task.getException());
+                        Toast.makeText(MainActivity.this, "Error getting questions", Toast.LENGTH_SHORT).show();
                     }
                 });
     }
@@ -104,7 +91,6 @@ public class MainActivity extends AppCompatActivity {
     private void displayQuestion() {
         isAnswered = false;
         resetButtonColors();
-        btnNext.setVisibility(View.GONE);
 
         Question q = questionList.get(currentQuestionIndex);
         tvQuestion.setText(q.getQuestion());
@@ -114,7 +100,7 @@ public class MainActivity extends AppCompatActivity {
         btn4.setText(q.getChoix4());
         correctAnswer = q.getReponse();
         
-        tvScore.setText("Score: " + score);
+        tvScore.setText("Question: " + (currentQuestionIndex + 1) + "/" + questionList.size());
     }
 
     private void checkAnswer(Button selectedBtn) {
@@ -128,8 +114,20 @@ public class MainActivity extends AppCompatActivity {
             selectedBtn.setBackgroundTintList(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.wrong_red)));
             highlightCorrectAnswer();
         }
-        btnNext.setVisibility(View.VISIBLE);
-        tvScore.setText("Score: " + score);
+
+        // Delay for 1 second before moving to the next question
+        new Handler(Looper.getMainLooper()).postDelayed(() -> {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < questionList.size()) {
+                displayQuestion();
+            } else {
+                Intent intent = new Intent(MainActivity.this, ScoreActivity.class);
+                intent.putExtra("SCORE", score);
+                intent.putExtra("TOTAL", questionList.size());
+                startActivity(intent);
+                finish();
+            }
+        }, 1000);
     }
 
     private void highlightCorrectAnswer() {
@@ -145,13 +143,5 @@ public class MainActivity extends AppCompatActivity {
         btn2.setBackgroundTintList(defaultTint);
         btn3.setBackgroundTintList(defaultTint);
         btn4.setBackgroundTintList(defaultTint);
-    }
-
-    private void navigateToScorePage() {
-        Intent intent = new Intent(MainActivity.this, ScoreActivity.class);
-        intent.putExtra("score", score);
-        intent.putExtra("total", questionList.size());
-        startActivity(intent);
-        finish();
     }
 }

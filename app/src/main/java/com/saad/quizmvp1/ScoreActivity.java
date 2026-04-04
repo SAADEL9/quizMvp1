@@ -16,20 +16,22 @@ public class ScoreActivity extends AppCompatActivity {
 
         TextView tvFinalScore = findViewById(R.id.tvFinalScore);
         Button btnRestart = findViewById(R.id.btnRestart);
-        Button btnExit = findViewById(R.id.btnExit);
+        Button btnFinish = findViewById(R.id.btnFinish);
 
-        int score = getIntent().getIntExtra("score", 0);
-        int total = getIntent().getIntExtra("total", 0);
+        int score = getIntent().getIntExtra("SCORE", 0);
+        int total = getIntent().getIntExtra("TOTAL", 0);
 
-        tvFinalScore.setText(score + " / " + total);
+        tvFinalScore.setText(score + "/" + total);
 
         btnRestart.setOnClickListener(v -> {
             Intent intent = new Intent(ScoreActivity.this, MainActivity.class);
-            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
+            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
             startActivity(intent);
             finish();
         });
 
-        btnExit.setOnClickListener(v -> finishAffinity());
+        btnFinish.setOnClickListener(v -> {
+            finish();
+        });
     }
 }

@@ -3,18 +3,20 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
-    <color name="colorPrimary">#6200EE</color>
-    <color name="colorPrimaryVariant">#3700B3</color>
+    <color name="colorPrimary">#6366F1</color> <!-- Indigo 500 -->
+    <color name="colorPrimaryVariant">#4F46E5</color> <!-- Indigo 600 -->
     <color name="colorOnPrimary">#FFFFFF</color>
-    <color name="colorSecondary">#03DAC6</color>
-    <color name="colorSecondaryVariant">#018786</color>
-    <color name="colorOnSecondary">#000000</color>
 
-    <color name="bg_color">#F5F5F5</color>
+    <color name="colorSecondary">#10B981</color> <!-- Emerald 500 -->
+    <color name="colorSecondaryVariant">#059669</color> <!-- Emerald 600 -->
+    <color name="colorOnSecondary">#FFFFFF</color>
+
+    <color name="bg_color">#F8FAFC</color> <!-- Slate 50 -->
     <color name="card_bg">#FFFFFF</color>
-    <color name="text_primary">#212121</color>
-    <color name="text_secondary">#757575</color>
+    <color name="text_primary">#1E293B</color> <!-- Slate 800 -->
+    <color name="text_secondary">#64748B</color> <!-- Slate 500 -->
 
-    <color name="correct_green">#4CAF50</color>
-    <color name="wrong_red">#F44336</color>
+    <color name="correct_green">#22C55E</color> <!-- Green 500 -->
+    <color name="wrong_red">#EF4444</color> <!-- Red 500 -->
+    <color name="soft_blue">#E0E7FF</color> <!-- Indigo 100 -->
 </resources>
